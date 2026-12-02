@@ -47,7 +47,7 @@ document.addEventListener("DOMContentLoaded", () => {
   if (grid) {
     DAILY_NOTES.forEach((note, index) => {
       const day = index + 1;
-      const daysLeft = 9 - day; // 8, 7, 6, 5, 4, 3, 2, 1 (0 on birthday)
+      const daysLeft = 9 - day;
       const unlocked = day <= unlockCount;
       const button = document.createElement("button");
       button.className = "day-card" + (unlocked ? " unlocked" : "") + (day === unlockCount ? " today" : "");
@@ -145,7 +145,7 @@ document.addEventListener("DOMContentLoaded", () => {
     { type: "video", src: "assets/videos/27.mp4", caption: "Happiest birthday to my person ♡" }
   ];
 
-  // ===== CINEMATIC FRIENDSHIP SLIDESHOW (PHOTOS + VIDEOS + MUSIC) =====
+  // ===== CINEMATIC FRIENDSHIP SLIDESHOW (SYNCED + PRELOADED) =====
   const photoLightbox = document.getElementById("photoLightbox");
   const lightboxImage = document.getElementById("lightboxImage");
   const lightboxVideo = document.getElementById("lightboxVideo");
@@ -159,11 +159,31 @@ document.addEventListener("DOMContentLoaded", () => {
   let slideshowTimer = null;
   let fadeInterval = null;
   let slideshowIsPlaying = false;
+  let activeLoadToken = 0; // Prevents slow downloads from overlapping
+  const preloadedCache = new Set();
   const SLIDE_DURATION = 5000; // 5 seconds per photo
 
   function stopSlideshowTimer() {
     clearTimeout(slideshowTimer);
     slideshowTimer = null;
+  }
+
+  // Preload the next 3 items in the background so GitHub Pages never lags
+  function preloadUpcoming(startIndex) {
+    for (let offset = 0; offset <= 3; offset++) {
+      const idx = startIndex + offset;
+      if (idx >= SLIDESHOW_ITEMS.length) break;
+      const item = SLIDESHOW_ITEMS[idx];
+      if (!item || preloadedCache.has(item.src)) continue;
+
+      preloadedCache.add(item.src);
+      if (item.type === "photo") {
+        const img = new Image();
+        img.src = item.src;
+      } else if (item.type === "video") {
+        fetch(item.src).catch(() => {});
+      }
+    }
   }
 
   function startMusic() {
@@ -200,43 +220,79 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!SLIDESHOW_ITEMS.length) return;
 
     const item = SLIDESHOW_ITEMS[currentMemoryIndex];
+    const token = ++activeLoadToken;
     stopSlideshowTimer();
-
-    if (lightboxCaption) {
-      lightboxCaption.textContent = item.caption || "A little memory ♡";
-    }
+    preloadUpcoming(currentMemoryIndex + 1);
 
     if (item.type === "video" && lightboxVideo) {
-      if (lightboxImage) lightboxImage.hidden = true;
-      lightboxVideo.hidden = false;
-      lightboxVideo.style.display = "block";
-      lightboxVideo.muted = true; // Keep videos silent so your combined song plays cleanly
+      // Prepare video silently in the background before swapping caption/screen
+      lightboxVideo.muted = true;
       lightboxVideo.src = item.src;
       lightboxVideo.load();
 
-      if (slideshowIsPlaying) {
-        lightboxVideo.play().catch(() => {
-          slideshowTimer = setTimeout(() => nextMemory(), 3000);
-        });
+      const onVideoReady = () => {
+        if (token !== activeLoadToken) return;
+        lightboxVideo.removeEventListener("canplay", onVideoReady);
+
+        // Update caption AND show video at the exact same millisecond
+        if (lightboxCaption) {
+          lightboxCaption.textContent = item.caption || "A little memory ♡";
+        }
+        if (lightboxImage) lightboxImage.hidden = true;
+        lightboxVideo.hidden = false;
+        lightboxVideo.style.display = "block";
+
+        if (slideshowIsPlaying) {
+          lightboxVideo.play().catch(() => {
+            slideshowTimer = setTimeout(() => nextMemory(), 3000);
+          });
+        }
+      };
+
+      if (lightboxVideo.readyState >= 3) {
+        onVideoReady();
+      } else {
+        lightboxVideo.addEventListener("canplay", onVideoReady, { once: true });
       }
     } else if (lightboxImage) {
-      if (lightboxVideo) {
-        lightboxVideo.pause();
-        lightboxVideo.hidden = true;
-        lightboxVideo.style.display = "none";
-        lightboxVideo.removeAttribute("src");
-      }
-      lightboxImage.hidden = false;
-      lightboxImage.src = item.src;
+      // Download image in memory first before changing caption or screen
+      const loader = new Image();
+      loader.src = item.src;
 
-      lightboxImage.classList.remove("changing");
-      void lightboxImage.offsetWidth;
-      lightboxImage.classList.add("changing");
+      const onImageReady = () => {
+        if (token !== activeLoadToken) return;
 
-      if (slideshowIsPlaying) {
-        slideshowTimer = setTimeout(() => {
-          nextMemory();
-        }, SLIDE_DURATION);
+        if (lightboxVideo) {
+          lightboxVideo.pause();
+          lightboxVideo.hidden = true;
+          lightboxVideo.style.display = "none";
+          lightboxVideo.removeAttribute("src");
+        }
+
+        // Update caption AND image at the exact same millisecond
+        if (lightboxCaption) {
+          lightboxCaption.textContent = item.caption || "A little memory ♡";
+        }
+        lightboxImage.hidden = false;
+        lightboxImage.src = item.src;
+
+        lightboxImage.classList.remove("changing");
+        void lightboxImage.offsetWidth;
+        lightboxImage.classList.add("changing");
+
+        // Start the 5-second timer ONLY AFTER the photo is visible on screen
+        if (slideshowIsPlaying) {
+          slideshowTimer = setTimeout(() => {
+            nextMemory();
+          }, SLIDE_DURATION);
+        }
+      };
+
+      if (loader.complete) {
+        onImageReady();
+      } else {
+        loader.onload = onImageReady;
+        loader.onerror = onImageReady;
       }
     }
   }
@@ -247,6 +303,7 @@ document.addEventListener("DOMContentLoaded", () => {
     currentMemoryIndex = 0;
     slideshowIsPlaying = true;
     if (slideshowPause) slideshowPause.textContent = "Ⅱ Pause";
+    if (lightboxCaption) lightboxCaption.textContent = "";
 
     photoLightbox.classList.add("show");
     document.body.style.overflow = "hidden";
@@ -256,6 +313,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function closeSlideshow() {
+    activeLoadToken++;
     stopSlideshowTimer();
     slideshowIsPlaying = false;
     stopMusicWithFade();
@@ -279,6 +337,9 @@ document.addEventListener("DOMContentLoaded", () => {
       closeSlideshow();
     }
   }
+
+  // Start preloading the first few items as soon as the page opens
+  preloadUpcoming(0);
 
   if (lightboxVideo) {
     lightboxVideo.addEventListener("ended", () => {
