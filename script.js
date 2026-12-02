@@ -3,7 +3,7 @@ document.addEventListener("DOMContentLoaded", () => {
     QUICK PERSONALISATION:
     1) Change BIRTHDAY_DATE below to her birthday: YYYY-MM-DD
     2) Edit the 8 messages in DAILY_NOTES.
-    3) Check SLIDESHOW_ITEMS and SONG_FILE below.
+    3) Check PHOTOS (1–22), VIDEOS (23–27), and SONG_FILE below.
   */
   const BIRTHDAY_DATE = "2026-12-10";
   const DAILY_NOTES = [
@@ -47,34 +47,22 @@ document.addEventListener("DOMContentLoaded", () => {
   if (grid) {
     DAILY_NOTES.forEach((note, index) => {
       const day = index + 1;
-      const daysLeft = 9 - day; // 8, 7, 6, 5, 4, 3, 2, 1 (0 on birthday)
       const unlocked = day <= unlockCount;
       const button = document.createElement("button");
       button.className = "day-card" + (unlocked ? " unlocked" : "") + (day === unlockCount ? " today" : "");
       button.disabled = !unlocked;
-
-      const cardNumber = day === 8 ? "20" : String(daysLeft).padStart(2, "0");
-      const cardLabel = day === 8 ? "BIRTHDAY NOTE" : (daysLeft === 1 ? "DAY TO GO" : "DAYS TO GO");
-
-      button.innerHTML = `<span class="day-number">${cardNumber}</span>
-        <span class="day-name">${cardLabel}</span>
+      button.innerHTML = `<span class="day-number">${String(day).padStart(2, "0")}</span>
+        <span class="day-name">${day === 8 ? "BIRTHDAY NOTE" : `DAY ${day}`}</span>
         <span class="day-status">${unlocked ? "♡ Open again" : "🔒 Coming soon"}</span>`;
-      button.addEventListener("click", () => openNote(note, day, daysLeft));
+      button.addEventListener("click", () => openNote(note, day));
       grid.appendChild(button);
     });
   }
 
   const backdrop = document.getElementById("modalBackdrop");
-  function openNote(note, day, daysLeft) {
+  function openNote(note, day) {
     if (!backdrop) return;
-    const eyebrowText =
-      day === "♡"
-        ? "A LITTLE NOTE FOR YOU ♡"
-        : day === 8
-        ? "THE BIG DAY IS HERE ♡"
-        : `${daysLeft} ${daysLeft === 1 ? "DAY" : "DAYS"} TO GO • A LITTLE NOTE FOR YOU`;
-
-    document.getElementById("modalEyebrow").textContent = eyebrowText;
+    document.getElementById("modalEyebrow").textContent = day === 8 ? "THE BIG DAY IS HERE ♡" : `DAY ${day} • A LITTLE NOTE FOR YOU`;
     document.getElementById("modalTitle").textContent = note.title;
     document.getElementById("modalMessage").textContent = note.message;
     backdrop.classList.add("show");
@@ -104,46 +92,85 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // YOUR COMBINED 2:36 BACKGROUND SONG
-  const SONG_FILE = "assets/music/song.mpeg";
-
-  // MIXED PHOTOS & VIDEOS SLIDESHOW ORDER
-  const SLIDESHOW_ITEMS = [
+  // 1) PHOTOS (plays first, 5 seconds each)
+  const PHOTOS = [
     { type: "photo", src: "assets/photos/1.jpeg", caption: "A little memory ♡" },
     { type: "photo", src: "assets/photos/2.jpeg", caption: "One of my favourites ♡" },
     { type: "photo", src: "assets/photos/3.jpeg", caption: "Us being us ♡" },
     { type: "photo", src: "assets/photos/4.jpeg", caption: "A moment to remember ♡" },
-
     { type: "photo", src: "assets/photos/5.jpeg", caption: "My favourite person ♡" },
     { type: "photo", src: "assets/photos/6.jpeg", caption: "Another beautiful memory ♡" },
     { type: "photo", src: "assets/photos/7.jpeg", caption: "Our kind of madness ♡" },
     { type: "photo", src: "assets/photos/8.jpeg", caption: "Forever a favourite ♡" },
-
     { type: "photo", src: "assets/photos/9.jpeg", caption: "Good times with you ♡" },
     { type: "photo", src: "assets/photos/10.jpeg", caption: "Just us ♡" },
-    { type: "video", src: "assets/videos/24.mp4", caption: "Always laughing with you ♡" },
-
     { type: "photo", src: "assets/photos/11.jpeg", caption: "A memory worth keeping ♡" },
-    { type: "photo", src: "assets/photos/13.jpeg", caption: "One for the memories ♡" },
     { type: "photo", src: "assets/photos/12.jpeg", caption: "My partner in crime ♡" },
-
-    { type: "video", src: "assets/videos/25.mp4", caption: "Favourite kind of chaos ♡" },
-    { type: "video", src: "assets/videos/23.mp4", caption: "One of our best moments ♡" },
-    { type: "video", src: "assets/videos/24.mp4", caption: "Always laughing with you ♡" },
-
+    { type: "photo", src: "assets/photos/13.jpeg", caption: "One for the memories ♡" },
     { type: "photo", src: "assets/photos/14.jpeg", caption: "Always fun with you ♡" },
     { type: "photo", src: "assets/photos/15.jpeg", caption: "A special little moment ♡" },
     { type: "photo", src: "assets/photos/16.jpeg", caption: "Our little world ♡" },
     { type: "photo", src: "assets/photos/17.jpeg", caption: "Can't forget this one ♡" },
-    { type: "video", src: "assets/videos/29.mp4", caption: "Making memories together ♡" },
-
     { type: "photo", src: "assets/photos/18.jpeg", caption: "More memories to make ♡" },
     { type: "photo", src: "assets/photos/19.jpeg", caption: "A favourite day ♡" },
     { type: "photo", src: "assets/photos/20.jpeg", caption: "Lucky to have you ♡" },
     { type: "photo", src: "assets/photos/21.jpeg", caption: "Through everything ♡" },
-    { type: "photo", src: "assets/photos/22.jpeg", caption: "To many more memories ♡" },
+    { type: "photo", src: "assets/photos/22.jpeg", caption: "To many more memories ♡" }
+  ];
+
+  // 2) VIDEOS (plays right after the 22 photos finish)
+  const VIDEOS = [
+    { type: "video", src: "assets/videos/23.mp4", caption: "One of our best moments ♡" },
+    { type: "video", src: "assets/videos/24.mp4", caption: "Always laughing with you ♡" },
+    { type: "video", src: "assets/videos/25.mp4", caption: "Favourite kind of chaos ♡" },
+    { type: "video", src: "assets/videos/29.mp4", caption: "Making memories together ♡" },
     { type: "video", src: "assets/videos/27.mp4", caption: "Happiest birthday to my person ♡" }
   ];
+
+  // 3) YOUR COMBINED 2:36 BACKGROUND SONG
+  const SONG_FILE = "assets/music/song.mpeg";
+
+  
+const SLIDESHOW_ITEMS = [
+  { type: "photo", src: "assets/photos/1.jpeg", caption: "A little memory ♡" },
+  { type: "photo", src: "assets/photos/2.jpeg", caption: "One of my favourites ♡" },
+  { type: "photo", src: "assets/photos/3.jpeg", caption: "Us being us ♡" },
+  { type: "photo", src: "assets/photos/4.jpeg", caption: "A moment to remember ♡" },
+  
+
+  { type: "photo", src: "assets/photos/5.jpeg", caption: "My favourite person ♡" },
+  { type: "photo", src: "assets/photos/6.jpeg", caption: "Another beautiful memory ♡" },
+  { type: "photo", src: "assets/photos/7.jpeg", caption: "Our kind of madness ♡" },
+  { type: "photo", src: "assets/photos/8.jpeg", caption: "Forever a favourite ♡" },
+  
+
+  { type: "photo", src: "assets/photos/9.jpeg", caption: "Good times with you ♡" },
+  { type: "photo", src: "assets/photos/10.jpeg", caption: "Just us ♡" },
+  { type: "video", src: "assets/videos/24.mp4", caption: "Always laughing with you ♡" },
+
+  { type: "photo", src: "assets/photos/11.jpeg", caption: "A memory worth keeping ♡" },
+  { type: "photo", src: "assets/photos/13.jpeg", caption: "One for the memories ♡" },
+  { type: "photo", src: "assets/photos/12.jpeg", caption: "My partner in crime ♡" },
+  
+  { type: "video", src: "assets/videos/25.mp4", caption: "Favourite kind of chaos ♡" },
+  { type: "video", src: "assets/videos/23.mp4", caption: "One of our best moments ♡" },
+  { type: "video", src: "assets/videos/24.mp4", caption: "Always laughing with you ♡" },
+  
+
+  { type: "photo", src: "assets/photos/14.jpeg", caption: "Always fun with you ♡" },
+  { type: "photo", src: "assets/photos/15.jpeg", caption: "A special little moment ♡" },
+  { type: "photo", src: "assets/photos/16.jpeg", caption: "Our little world ♡" },
+  { type: "photo", src: "assets/photos/17.jpeg", caption: "Can't forget this one ♡" },
+  { type: "video", src: "assets/videos/29.mp4", caption: "Making memories together ♡" },
+
+  { type: "photo", src: "assets/photos/18.jpeg", caption: "More memories to make ♡" },
+  { type: "photo", src: "assets/photos/19.jpeg", caption: "A favourite day ♡" },
+  { type: "photo", src: "assets/photos/20.jpeg", caption: "Lucky to have you ♡" },
+  { type: "photo", src: "assets/photos/21.jpeg", caption: "Through everything ♡" },
+  { type: "photo", src: "assets/photos/22.jpeg", caption: "To many more memories ♡" },
+  { type: "video", src: "assets/videos/27.mp4", caption: "Happiest birthday to my person ♡" }
+];
+
 
   // ===== CINEMATIC FRIENDSHIP SLIDESHOW (PHOTOS + VIDEOS + MUSIC) =====
   const photoLightbox = document.getElementById("photoLightbox");
