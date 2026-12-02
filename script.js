@@ -52,8 +52,8 @@ document.addEventListener("DOMContentLoaded", () => {
       button.className = "day-card" + (unlocked ? " unlocked" : "") + (day === unlockCount ? " today" : "");
       button.disabled = !unlocked;
       button.innerHTML = `<span class="day-number">${String(day).padStart(2, "0")}</span>
-        <span class="day-name">${day === 8 ? "BIRTHDAY NOTE" : `DAY ${day}`}</span>
-        <span class="day-status">${unlocked ? "♡ Open again" : "🔒 Coming soon"}</span>`;
+  <span class="day-name">${day === 8 ? "BIRTHDAY NOTE" : `${9 - day} DAYS TO GO}</span>
+  <span class="day-status">${unlocked ? "♡ Open again" : "🔒 Coming soon"}</span>;
       button.addEventListener("click", () => openNote(note, day));
       grid.appendChild(button);
     });
