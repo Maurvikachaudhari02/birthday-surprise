@@ -53,8 +53,8 @@ document.addEventListener("DOMContentLoaded", () => {
       button.className = "day-card" + (unlocked ? " unlocked" : "") + (day === unlockCount ? " today" : "");
       button.disabled = !unlocked;
 
-      const cardNumber = day === 8 ? "20" : String(daysLeft).padStart(2, "0");
-      const cardLabel = day === 8 ? "BIRTHDAY NOTE" : (daysLeft === 1 ? "DAY TO GO" : "DAYS TO GO");
+      const cardNumber = day === 8 ? "♡" : String(daysLeft).padStart(2, "0");
+      const cardLabel = day === 8 ? "THE BIG DAY" : (daysLeft === 1 ? "DAY TO GO" : "DAYS TO GO");
 
       button.innerHTML = `<span class="day-number">${cardNumber}</span>
         <span class="day-name">${cardLabel}</span>
