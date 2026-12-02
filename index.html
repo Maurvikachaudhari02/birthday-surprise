@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#fff3f7" />
+    <title>A Little Surprise For You ♡</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="sparkle sparkle-one">✧</div>
+    <div class="sparkle sparkle-two">✦</div>
+    <div class="page-wrap">
+      <header class="topline">
+        <span> A LITTLE CORNER OF THE INTERNET, JUST FOR YOU </span>
+        <span class="tiny-heart">♡</span>
+      </header>
+
+      <main>
+        <section class="hero card">
+          <div class="eyebrow">
+            <span class="dot"></span> YOUR COUNTDOWN HAS BEGUN
+            <span class="dot"></span>
+          </div>
+          <p class="pretitle">Someone very special is turning</p>
+          <h1>twenty <em>soon...</em></h1>
+          <div class="countdown-wrap">
+            <div class="count-number" id="daysNumber">08</div>
+            <div class="count-label" id="countLabel">DAYS TO GO</div>
+          </div>
+          <p class="hero-note" id="dateNote">
+            A little closer to your special day, every day ♡
+          </p>
+          <div class="hero-flower">✿</div>
+        </section>
+
+        <section class="intro section">
+          <p class="eyebrow">A TINY BIRTHDAY TRADITION</p>
+          <h2>Because one birthday wish<br /><em>isn't enough.</em></h2>
+          <p class="section-copy">
+            I have a little something for you every day until your birthday.
+            Some words, some memories, and a whole lot of love.
+          </p>
+        </section>
+
+        <section class="daily-section section">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">OPEN A LITTLE SURPRISE</p>
+              <h2>Your daily <em>love notes</em></h2>
+            </div>
+            <span class="heading-flower">❀</span>
+          </div>
+          <div class="days-grid" id="daysGrid"></div>
+          <p class="unlock-hint"></p>
+        </section>
+
+        <section class="memory-section section">
+          <p class="eyebrow">LITTLE MOMENTS, BIG MEMORIES</p>
+          <h2>Our little <em>world</em></h2>
+          <p class="section-copy">A few moments I never want to forget.</p>
+          <div class="memory-grid" id="memoryGrid">
+            <div class="memory-placeholder">
+              <span>♡</span><strong>Your first photo goes here</strong
+              ><small>We'll add your pictures together here.</small>
+            </div>
+            <div class="memory-placeholder">
+              <span>✿</span><strong>A favourite memory</strong
+              ><small>Replace this with another photo.</small>
+            </div>
+            <div class="memory-placeholder">
+              <span>✧</span><strong>A video moment</strong
+              ><small>Your little video clips will live here.</small>
+            </div>
+          </div>
+          <section class="memory-start-section">
+            <p class="memory-start-subtitle">
+              apnii pagal panti aur pyarr dekhna chahati haii ?? toh daba button
+              kiska intezar krr rahiii..
+            </p>
+            <button id="startMemories" class="start-memories-btn">
+              Start our memories ♡
+            </button>
+          </section>
+        </section>
+
+        <section class="letter-section section">
+          <div class="letter-card">
+            <div class="letter-icon">♡</div>
+            <p class="eyebrow">A NOTE FROM ME TO YOU</p>
+            <h2>One thing I hope<br /><em>you always know...</em></h2>
+            <p class="letter-teaser"></p>
+            <button class="outline-button" id="letterButton">
+              Read a little note <span>↗</span>
+            </button>
+          </div>
+        </section>
+
+        <footer>made with love, just for you <span>♡</span></footer>
+      </main>
+    </div>
+
+    <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+      <div
+        class="modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modalTitle"
+      >
+        <button class="close-modal" id="closeModal" aria-label="Close">
+          ×
+        </button>
+        <div class="modal-flower">✿</div>
+        <p class="eyebrow" id="modalEyebrow">A LITTLE NOTE FOR YOU</p>
+        <h2 id="modalTitle">A little something...</h2>
+        <p id="modalMessage" class="modal-message"></p>
+        <div class="modal-footer">always your person <span>♡</span></div>
+      </div>
+    </div>
+
+    <!-- Cinematic slideshow viewer -->
+    <div class="photo-lightbox" id="photoLightbox">
+      <button class="lightbox-close" id="lightboxClose">×</button>
+
+      <div class="lightbox-content">
+        <img id="lightboxImage" src="" alt="Our friendship memory" />
+        <video
+          id="lightboxVideo"
+          playsinline
+          muted
+          preload="auto"
+          hidden
+        ></video>
+        <audio id="slideshowAudio" preload="auto"></audio>
+
+        <p class="lightbox-caption" id="lightboxCaption"></p>
+
+        <div class="slideshow-controls">
+          <button id="slideshowPause">Ⅱ Pause</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js?v=5"></script>
+  </body>
+</html>
