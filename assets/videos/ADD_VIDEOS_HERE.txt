@@ -1,0 +1,1 @@
+Put your video clips in this folder. Then add their paths to MEMORIES in script.js.
