@@ -9,7 +9,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const DAILY_NOTES = [
     { title: "A little reminder ♡", message: "I couldn't wait until your birthday to remind you how special you are. I'm so lucky to have you in my life. This is just the beginning of your little birthday surprises!" },
     { title: "One of my favourite people", message: "Some people make life brighter just by being in it.Bhaii mere liye tu vaise haii .. Thank you for being you,thankyou mere sath rehne keliye .. i just hope hum aise he pagal hoo sath me ...hamare bacche bhi dekhke bolenge ye dono abtak bade nhi  hue ... tere jiju aur mere jiju bolenge kinn pagalo ke pyaar me paaddh gaye hai humm hehe  always." },
-    { title: "A memory I keep close", message: "Remember all those little moments that turned into our favourite memories? apni dmart wali icecream, break me pura time snaps lena ..  I hope we make a million more. The simplest moments with you become the best stories." },
+    { title: "A memory I keep close", message: "Remember all those little moments that turned into our favourite memories? apni dmart wali icecream, break me pura time snaps lena ..  I hope we make a million more. The simplest moments with you become the best stories.", video: "assets/videos/memory-note.mp4" },
     { title: "Things I adore about you", message: "Your laugh, your heart, your madness, your way of making ordinary days memorable... I hope you never stop being exactly who you are...teri vajse se mene apne apni dil ki baate batana chalu ki bcoz u made me realise ki agr sunne wala ho toh hum usse kuch bhi share kr sakte hai ... the first person i hugged .. kissed ..ahhh u changed me alot .. but abhi tere bina ye sub miss krti huu .. " },
     { title: "A tiny promise", message: "More random plans, more laughing until our stomachs hurt, more pictures, more secrets and more memories. We have so much life left to make fun... aur chal teri khushi keliye ye bhi bol deti huu next year ek jiju bhii .." },
     { title: "If you ever forget...", message: "On your good days and your not-so-good days, I hope you remember that you are loved, appreciated and never alone. I'm always cheering for you." },
@@ -65,6 +65,8 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   const backdrop = document.getElementById("modalBackdrop");
+  const modalVideo = document.getElementById("modalVideo");
+
   function openNote(note, day, daysLeft) {
     if (!backdrop) return;
     const eyebrowText =
@@ -77,11 +79,30 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("modalEyebrow").textContent = eyebrowText;
     document.getElementById("modalTitle").textContent = note.title;
     document.getElementById("modalMessage").textContent = note.message;
+
+    if (modalVideo) {
+      if (note.video) {
+        modalVideo.src = note.video;
+        modalVideo.hidden = false;
+        modalVideo.load();
+      } else {
+        modalVideo.pause();
+        modalVideo.hidden = true;
+        modalVideo.removeAttribute("src");
+      }
+    }
+
     backdrop.classList.add("show");
     backdrop.setAttribute("aria-hidden", "false");
   }
+
   function closeNote() {
     if (!backdrop) return;
+    if (modalVideo) {
+      modalVideo.pause();
+      modalVideo.hidden = true;
+      modalVideo.removeAttribute("src");
+    }
     backdrop.classList.remove("show");
     backdrop.setAttribute("aria-hidden", "true");
   }
@@ -159,16 +180,15 @@ document.addEventListener("DOMContentLoaded", () => {
   let slideshowTimer = null;
   let fadeInterval = null;
   let slideshowIsPlaying = false;
-  let activeLoadToken = 0; // Prevents slow downloads from overlapping
+  let activeLoadToken = 0;
   const preloadedCache = new Set();
-  const SLIDE_DURATION = 5000; // 5 seconds per photo
+  const SLIDE_DURATION = 5000;
 
   function stopSlideshowTimer() {
     clearTimeout(slideshowTimer);
     slideshowTimer = null;
   }
 
-  // Preload the next 3 items in the background so GitHub Pages never lags
   function preloadUpcoming(startIndex) {
     for (let offset = 0; offset <= 3; offset++) {
       const idx = startIndex + offset;
@@ -225,7 +245,6 @@ document.addEventListener("DOMContentLoaded", () => {
     preloadUpcoming(currentMemoryIndex + 1);
 
     if (item.type === "video" && lightboxVideo) {
-      // Prepare video silently in the background before swapping caption/screen
       lightboxVideo.muted = true;
       lightboxVideo.src = item.src;
       lightboxVideo.load();
@@ -234,7 +253,6 @@ document.addEventListener("DOMContentLoaded", () => {
         if (token !== activeLoadToken) return;
         lightboxVideo.removeEventListener("canplay", onVideoReady);
 
-        // Update caption AND show video at the exact same millisecond
         if (lightboxCaption) {
           lightboxCaption.textContent = item.caption || "A little memory ♡";
         }
@@ -255,7 +273,6 @@ document.addEventListener("DOMContentLoaded", () => {
         lightboxVideo.addEventListener("canplay", onVideoReady, { once: true });
       }
     } else if (lightboxImage) {
-      // Download image in memory first before changing caption or screen
       const loader = new Image();
       loader.src = item.src;
 
@@ -269,7 +286,6 @@ document.addEventListener("DOMContentLoaded", () => {
           lightboxVideo.removeAttribute("src");
         }
 
-        // Update caption AND image at the exact same millisecond
         if (lightboxCaption) {
           lightboxCaption.textContent = item.caption || "A little memory ♡";
         }
@@ -280,7 +296,6 @@ document.addEventListener("DOMContentLoaded", () => {
         void lightboxImage.offsetWidth;
         lightboxImage.classList.add("changing");
 
-        // Start the 5-second timer ONLY AFTER the photo is visible on screen
         if (slideshowIsPlaying) {
           slideshowTimer = setTimeout(() => {
             nextMemory();
@@ -338,7 +353,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // Start preloading the first few items as soon as the page opens
   preloadUpcoming(0);
 
   if (lightboxVideo) {
