@@ -42,8 +42,8 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   const grid = document.getElementById("daysGrid");
-  //const unlockCount = diff > 0 ? Math.min(7, Math.max(0, 9 - diff)) : 8;
-  const unlockCount = 8; // TEMP: unlock all cards for testing
+  const unlockCount = diff > 0 ? Math.min(7, Math.max(0, 9 - diff)) : 8;
+  //const unlockCount = 8; // TEMP: unlock all cards for testing
 
   if (grid) {
     DAILY_NOTES.forEach((note, index) => {
