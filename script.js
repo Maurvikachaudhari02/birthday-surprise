@@ -2,10 +2,10 @@ document.addEventListener("DOMContentLoaded", () => {
   /*
     QUICK PERSONALISATION:
     1) Change BIRTHDAY_DATE below to her birthday: YYYY-MM-DD
-    2) Edit the 8 messages in DAILY_NOTES.
+    2) Edit the 9 messages in DAILY_NOTES.
     3) Check SLIDESHOW_ITEMS and SONG_FILE below.
   */
-const BIRTHDAY_DATE = "2026-12-10";
+  const BIRTHDAY_DATE = "2026-12-10";
   const DAILY_NOTES = [
     { title: "A little reminder ♡", message: "I couldn't wait until your birthday to remind you how special you are. I'm so lucky to have you in my life. This is just the beginning of your little birthday surprises!" },
     { title: "One of my favourite people", message: "Some people make life brighter just by being in it.Bhaii mere liye tu vaise haii .. Thank you for being you,thankyou mere sath rehne keliye .. i just hope hum aise he pagal hoo sath me ...hamare bacche bhi dekhke bolenge ye dono abtak bade nhi  hue ... tere jiju aur mere jiju bolenge kinn pagalo ke pyaar me paaddh gaye hai humm hehe  always." },
@@ -19,7 +19,7 @@ const BIRTHDAY_DATE = "2026-12-10";
       title: "Happiest 20th birthday!",
       message: "HAPPIEST 20TH BIRTHDAY, meriii chinguuu ..! ♡ May this decade be full of beautiful surprises, big wins, genuine happiness and everything your heart has been wishing for. I love you so so so so much!.. and i am sorry agr me tuzse milne na aapau toh ..teri iss laachar bebas cute hushar smart bombil ko maaf krde ,.. aur aur bahut enjoyy krr me vaise vc karungii heheh .. muzhe bhi hakk hai tuzhe bday outfit me dekhne ka .. akele buss jiju he kyu maje lee .. yaad rakh unse pehle me thi vo badme aye .. heheh",
       video: "assets/videos/birthday-note.mp4"
-    }}
+    }
   ];
 
   const dateAtMidnight = (value) => {
@@ -55,8 +55,7 @@ const BIRTHDAY_DATE = "2026-12-10";
       const day = index + 1;
       const isBirthdayCard = day === totalNotes;
       const daysLeft = totalNotes - day; // 8, 7, 6, 5, 4, 3, 2, 1, 0
-      const unlockCount = 9;
-      //const unlocked = day <= unlockCount;
+      const unlocked = day <= unlockCount;
       const button = document.createElement("button");
       button.className = "day-card" + (unlocked ? " unlocked" : "") + (day === unlockCount ? " today" : "");
       button.disabled = !unlocked;
