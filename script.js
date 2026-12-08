@@ -55,7 +55,8 @@ const BIRTHDAY_DATE = "2026-12-10";
       const day = index + 1;
       const isBirthdayCard = day === totalNotes;
       const daysLeft = totalNotes - day; // 8, 7, 6, 5, 4, 3, 2, 1, 0
-      const unlocked = day <= unlockCount;
+      const unlockCount = 9;
+      //const unlocked = day <= unlockCount;
       const button = document.createElement("button");
       button.className = "day-card" + (unlocked ? " unlocked" : "") + (day === unlockCount ? " today" : "");
       button.disabled = !unlocked;
