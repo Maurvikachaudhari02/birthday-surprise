@@ -48,8 +48,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const grid = document.getElementById("daysGrid");
   const totalNotes = DAILY_NOTES.length; // 9 cards total
-  //const unlockCount = diff > 0 ? Math.min(totalNotes - 1, Math.max(0, totalNotes - diff)) : totalNotes;
-  const unlockCount = 9;
+  const unlockCount = diff > 0 ? Math.min(totalNotes - 1, Math.max(0, totalNotes - diff)) : totalNotes;
+  //const unlockCount = 9;
 
   if (grid) {
     DAILY_NOTES.forEach((note, index) => {
