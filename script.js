@@ -15,7 +15,11 @@ const BIRTHDAY_DATE = "2026-12-10";
     { title: "If you ever forget...", message: "On your good days and your not-so-good days, I hope you remember that you are loved, appreciated and never alone. I'm always cheering for you." },
     { title: "Two sleeps left! ♡", message: "Just two more days until twenty! No matter how far apart we are right now, you're always my first call, my safe place, and my favourite person to laugh with." },
     { title: "Almost your day!", message: "ONE MORE SLEEP! I hope this next chapter brings you the kind of happiness that stays, opportunities that excite you and memories you'll treasure forever... i hope next year tak apne beech ka physical distace kum hojaye and  hum sath me masti kr paye .. .. ummm hmmm kall bdayy haii chinguu kaaa hmm hmm .. no more a teenager .. hehehehahahah" },
-    { title: "Happiest 20th birthday!", message: "HAPPIEST 20TH BIRTHDAY, meriii chinguuu ..! ♡ May this decade be full of beautiful surprises, big wins, genuine happiness and everything your heart has been wishing for. I love you so so so so much!.. and i am sorry agr me tuzse milne na aapau toh ..teri iss laachar bebas cute hushar smart bombil ko maaf krde ,.. aur aur bahut enjoyy krr me vaise vc karungii heheh .. muzhe bhi hakk hai tuzhe bday outfit me dekhne ka .. akele buss jiju he kyu maje lee .. yaad rakh unse pehle me thi vo badme aye .. heheh" }
+    {
+      title: "Happiest 20th birthday!",
+      message: "HAPPIEST 20TH BIRTHDAY, meriii chinguuu ..! ♡ May this decade be full of beautiful surprises, big wins, genuine happiness and everything your heart has been wishing for. I love you so so so so much!.. and i am sorry agr me tuzse milne na aapau toh ..teri iss laachar bebas cute hushar smart bombil ko maaf krde ,.. aur aur bahut enjoyy krr me vaise vc karungii heheh .. muzhe bhi hakk hai tuzhe bday outfit me dekhne ka .. akele buss jiju he kyu maje lee .. yaad rakh unse pehle me thi vo badme aye .. heheh",
+      video: "assets/videos/birthday-note.mp4"
+    }}
   ];
 
   const dateAtMidnight = (value) => {
