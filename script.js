@@ -5,14 +5,15 @@ document.addEventListener("DOMContentLoaded", () => {
     2) Edit the 8 messages in DAILY_NOTES.
     3) Check SLIDESHOW_ITEMS and SONG_FILE below.
   */
-  const BIRTHDAY_DATE = "2026-12-10";
+const BIRTHDAY_DATE = "2026-12-10";
   const DAILY_NOTES = [
     { title: "A little reminder ♡", message: "I couldn't wait until your birthday to remind you how special you are. I'm so lucky to have you in my life. This is just the beginning of your little birthday surprises!" },
     { title: "One of my favourite people", message: "Some people make life brighter just by being in it.Bhaii mere liye tu vaise haii .. Thank you for being you,thankyou mere sath rehne keliye .. i just hope hum aise he pagal hoo sath me ...hamare bacche bhi dekhke bolenge ye dono abtak bade nhi  hue ... tere jiju aur mere jiju bolenge kinn pagalo ke pyaar me paaddh gaye hai humm hehe  always." },
-    { title: "A memory I keep close", message: "Remember all those little moments that turned into our favourite memories? apni dmart wali icecream, break me pura time snaps lena .. aur ek sath na hoke bhi apne crazy video calls .. aur mera tuhzhe msg krna ki 'bahut yaad arahi teri' .. aur tera within a sec muzhe vc krnaa ahhh kaise express karu  me iss feeling ko .. I hope we make a million more. The simplest moments with you become the best stories.", video: "assets/videos/memory-note.mp4" },
+    { title: "A memory I keep close", message: "Remember all those little moments that turned into our favourite memories? apni dmart wali icecream, break me pura time snaps lena ..  I hope we make a million more. The simplest moments with you become the best stories.", video: "assets/videos/memory-note.mp4" },
     { title: "Things I adore about you", message: "Your laugh, your heart, your madness, your way of making ordinary days memorable... I hope you never stop being exactly who you are...teri vajse se mene apne apni dil ki baate batana chalu ki bcoz u made me realise ki agr sunne wala ho toh hum usse kuch bhi share kr sakte hai ... the first person i hugged .. kissed ..ahhh u changed me alot .. but abhi tere bina ye sub miss krti huu .. " },
     { title: "A tiny promise", message: "More random plans, more laughing until our stomachs hurt, more pictures, more secrets and more memories. We have so much life left to make fun... aur chal teri khushi keliye ye bhi bol deti huu next year ek jiju bhii .." },
     { title: "If you ever forget...", message: "On your good days and your not-so-good days, I hope you remember that you are loved, appreciated and never alone. I'm always cheering for you." },
+    { title: "Two sleeps left! ♡", message: "Just two more days until twenty! No matter how far apart we are right now, you're always my first call, my safe place, and my favourite person to laugh with." },
     { title: "Almost your day!", message: "ONE MORE SLEEP! I hope this next chapter brings you the kind of happiness that stays, opportunities that excite you and memories you'll treasure forever... i hope next year tak apne beech ka physical distace kum hojaye and  hum sath me masti kr paye .. .. ummm hmmm kall bdayy haii chinguu kaaa hmm hmm .. no more a teenager .. hehehehahahah" },
     { title: "Happiest 20th birthday!", message: "HAPPIEST 20TH BIRTHDAY, meriii chinguuu ..! ♡ May this decade be full of beautiful surprises, big wins, genuine happiness and everything your heart has been wishing for. I love you so so so so much!.. and i am sorry agr me tuzse milne na aapau toh ..teri iss laachar bebas cute hushar smart bombil ko maaf krde ,.. aur aur bahut enjoyy krr me vaise vc karungii heheh .. muzhe bhi hakk hai tuzhe bday outfit me dekhne ka .. akele buss jiju he kyu maje lee .. yaad rakh unse pehle me thi vo badme aye .. heheh" }
   ];
@@ -42,25 +43,26 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   const grid = document.getElementById("daysGrid");
-  const unlockCount = diff > 0 ? Math.min(7, Math.max(0, 9 - diff)) : 8;
-  //const unlockCount = 8; // TEMP: unlock all cards for testing
+  const totalNotes = DAILY_NOTES.length; // 9 cards total
+  const unlockCount = diff > 0 ? Math.min(totalNotes - 1, Math.max(0, totalNotes - diff)) : totalNotes;
 
   if (grid) {
     DAILY_NOTES.forEach((note, index) => {
       const day = index + 1;
-      const daysLeft = 9 - day;
+      const isBirthdayCard = day === totalNotes;
+      const daysLeft = totalNotes - day; // 8, 7, 6, 5, 4, 3, 2, 1, 0
       const unlocked = day <= unlockCount;
       const button = document.createElement("button");
       button.className = "day-card" + (unlocked ? " unlocked" : "") + (day === unlockCount ? " today" : "");
       button.disabled = !unlocked;
 
-      const cardNumber = day === 8 ? "♡" : String(daysLeft).padStart(2, "0");
-      const cardLabel = day === 8 ? "THE BIG DAY" : (daysLeft === 1 ? "DAY TO GO" : "DAYS TO GO");
+      const cardNumber = isBirthdayCard ? "♡" : String(daysLeft).padStart(2, "0");
+      const cardLabel = isBirthdayCard ? "THE BIG DAY" : (daysLeft === 1 ? "DAY TO GO" : "DAYS TO GO");
 
       button.innerHTML = `<span class="day-number">${cardNumber}</span>
         <span class="day-name">${cardLabel}</span>
         <span class="day-status">${unlocked ? "♡ Open again" : "🔒 Coming soon"}</span>`;
-      button.addEventListener("click", () => openNote(note, day, daysLeft));
+      button.addEventListener("click", () => openNote(note, isBirthdayCard, daysLeft));
       grid.appendChild(button);
     });
   }
@@ -68,12 +70,12 @@ document.addEventListener("DOMContentLoaded", () => {
   const backdrop = document.getElementById("modalBackdrop");
   const modalVideo = document.getElementById("modalVideo");
 
-  function openNote(note, day, daysLeft) {
+  function openNote(note, isBirthdayCard, daysLeft) {
     if (!backdrop) return;
     const eyebrowText =
-      day === "♡"
+      isBirthdayCard === "♡"
         ? "A LITTLE NOTE FOR YOU ♡"
-        : day === 8
+        : isBirthdayCard
         ? "THE BIG DAY IS HERE ♡"
         : `${daysLeft} ${daysLeft === 1 ? "DAY" : "DAYS"} TO GO • A LITTLE NOTE FOR YOU`;
 
